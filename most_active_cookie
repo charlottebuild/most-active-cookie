@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+JAR="$SCRIPT_DIR/target/most-active-cookie-1.0.0.jar"
+
+if [ ! -f "$JAR" ]; then
+  (cd "$SCRIPT_DIR" && mvn -q -Dmaven.repo.local=.m2/repository package)
+fi
+
+exec java -jar "$JAR" "$@"
